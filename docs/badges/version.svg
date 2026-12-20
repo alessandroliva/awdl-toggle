@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="83" height="20" role="img" aria-label="version: 1.1">
+  <rect width="54" height="20" fill="#24292f"/>
+  <rect x="54" width="29" height="20" fill="#da4b36"/>
+  <g fill="#fff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle">
+    <text x="27.0" y="14">version</text>
+    <text x="68.5" y="14">1.1</text>
+  </g>
+</svg>
