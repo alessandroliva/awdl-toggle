@@ -2,7 +2,7 @@
 
 # AWDL
 
-Turn Apple Wireless Direct Link on or off from the macOS menu bar.
+Turn Apple Wireless Direct Link (AWDL) on or off from the macOS menu bar. Run a [three-minute Wi-Fi test](#test-your-wi-fi) to see whether disabling AWDL reduces ping spikes on your Mac.
 
 <p align="center">
   <img src="docs/badges/version.svg" alt="version: 1.1">
@@ -104,6 +104,28 @@ The shell exits when the pipe closes. macOS may ask for permission again next ti
 See [AWDL.m](AWDL.m) for the shell code and [build.sh](build.sh) for the local signing step.
 
 To turn AWDL back on without the app, run `sudo /sbin/ifconfig awdl0 up` in Terminal.
+
+## FAQ
+
+### Why does my Mac have Wi-Fi latency spikes every 500 ms?
+
+AWDL is one possible cause. In [one test](#what-the-graph-shows), pings to the local router spiked every 524 ms with AWDL on. The spikes stopped with AWDL off and returned when it came back on. The timing alone can't tell you what's happening on your Mac.
+
+### How can I test whether AWDL is causing Wi-Fi jitter?
+
+Choose **Test Wi-Fi latency… → Start**. Compare the middle plot (Off) with both outer plots (On). If the middle plot shows fewer spikes and a lower p95, try the same activity again with AWDL off. [How the test works](#test-your-wi-fi)
+
+### Can AWDL cause stuttering during video calls or cloud gaming?
+
+Delays between your Mac and router can disrupt real-time audio and video even on a fast internet connection. If the stutter continues with AWDL off, turn it back on. The test only measures the Wi-Fi link to your router, so it can't rule out delays elsewhere.
+
+### Can I disable AWDL without using Terminal?
+
+Yes, once you've [built the app](#try-it-on-your-mac). Click the menu bar icon and switch AWDL off. macOS asks for administrator permission the first time. A slash through the icon means `awdl0` is off.
+
+### Does turning off AWDL affect AirDrop?
+
+Yes. Nearby devices may disappear and active transfers can stop. Turn AWDL back on before using AirDrop. [Other features that may be affected](#what-could-be-affected)
 
 ## License
 
